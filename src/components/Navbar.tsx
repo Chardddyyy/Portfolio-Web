@@ -16,18 +16,25 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-border shadow-sm">
-      <div className="max-w-[1200px] mx-auto flex items-center justify-between h-16 px-6">
-        <div className="w-9 h-9 rounded-lg bg-[#3b5bdb] flex items-center justify-center text-white font-bold text-sm">
-          NR
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-black/20 backdrop-blur-xl border-b border-white/5">
+      <div className="max-w-[1200px] mx-auto flex items-center justify-between h-14 px-6">
+        <div className="flex items-center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo BMK.png"
+            alt="BMK Logo"
+            width={40}
+            height={40}
+            className="rounded-full object-cover"
+          />
         </div>
 
-        <ul className="hidden md:flex items-center gap-7">
+        <ul className="hidden md:flex items-center gap-6">
           {navLinks.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
-                className="text-sm font-medium text-foreground hover:text-[#3b5bdb] transition-colors"
+                className="text-sm font-medium text-white/60 hover:text-white transition-colors duration-300"
               >
                 {link.label}
               </a>
@@ -38,7 +45,7 @@ export default function Navbar() {
         <Button
           variant="ghost"
           size="icon"
-          className="md:hidden"
+          className="md:hidden text-white/70 hover:text-white hover:bg-white/10"
           onClick={() => setOpen(!open)}
         >
           {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -46,14 +53,14 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="md:hidden bg-white border-t border-border px-6 pb-4">
+        <div className="md:hidden bg-[#0a0a0f]/95 backdrop-blur-xl border-t border-white/5 px-6 pb-4">
           <ul className="flex flex-col gap-4 pt-4">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="text-sm font-medium text-foreground hover:text-[#3b5bdb] transition-colors"
+                  className="text-sm font-medium text-white/60 hover:text-white transition-colors"
                 >
                   {link.label}
                 </a>

@@ -4,9 +4,9 @@ import { Separator } from "@/components/ui/separator";
 
 export default function Footer() {
   return (
-    <footer className="text-center py-6 text-sm text-muted-foreground" style={{ background: "#f4f6fb" }}>
+    <footer className="text-center py-10 text-sm text-white/30" style={{ background: "#0a0a0f" }}>
       <Separator className="mb-6" />
-      <p>&copy; 2025 Team Portfolio — NR Group | Cebu State University</p>
+      <p>&copy; 2026 | Cavite State University - Naic</p>
     </footer>
   );
 }

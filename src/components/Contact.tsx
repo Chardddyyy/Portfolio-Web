@@ -1,92 +1,141 @@
 "use client";
 
 import { useState } from "react";
-import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { useReveal } from "@/hooks/useReveal";
-import { Send } from "lucide-react";
+import { Send, Check, Loader2 } from "lucide-react";
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
-  const { ref: titleRef, visible: titleVisible } =
-    useReveal<HTMLDivElement>(0.12);
-  const { ref: formRef, visible: formVisible } =
-    useReveal<HTMLDivElement>(0.12);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const { ref: titleRef, visible: titleVisible } = useReveal<HTMLDivElement>(0.12);
+  const { ref: formRef, visible: formVisible } = useReveal<HTMLDivElement>(0.12);
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 3000);
-    (e.target as HTMLFormElement).reset();
+    setLoading(true);
+    setError("");
+
+    const form = e.currentTarget;
+    const data = {
+      name: (form.elements.namedItem("name") as HTMLInputElement).value,
+      email: (form.elements.namedItem("email") as HTMLInputElement).value,
+      message: (form.elements.namedItem("message") as HTMLTextAreaElement).value,
+    };
+
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/richardbelen99@gmail.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+
+      const json = await res.json();
+      if (json.success === "true" || json.success === true) {
+        setSubmitted(true);
+        form.reset();
+        setTimeout(() => setSubmitted(false), 4000);
+      } else {
+        setError(json.message || "Something went wrong. Please try again.");
+      }
+    } catch {
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
-    <section id="contact" className="bg-white py-24 px-5">
+    <section id="contact" className="bg-white py-32 px-5">
       <div className="max-w-[900px] mx-auto">
         <div
           ref={titleRef}
-          className={`text-center transition-all duration-700 ${
-            titleVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          className={`text-center transition-all duration-1000 ${
+            titleVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
           }`}
         >
-          <h2 className="font-serif text-3xl font-bold text-foreground mb-4">
-            Contact Us
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/5 text-xs font-medium text-black/40 mb-6 tracking-wide uppercase">
+            Contact
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4 tracking-tight">
+            Let&apos;s work together
           </h2>
-          <p className="text-muted-foreground mb-9">
-            Want to work with us? Send us a message!
+          <p className="text-muted-foreground max-w-[400px] mx-auto mb-16">
+            Have a project in mind? We would love to hear about it.
           </p>
         </div>
         <div
           ref={formRef}
-          className={`max-w-[520px] mx-auto transition-all duration-700 delay-100 ${
-            formVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          className={`max-w-[480px] mx-auto transition-all duration-1000 delay-200 ${
+            formVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
           }`}
         >
-          <Card className="border shadow-sm">
-            <CardContent className="p-6">
-              {submitted ? (
-                <div className="text-center py-8">
-                  <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4">
-                    <Send className="w-6 h-6 text-green-600" />
-                  </div>
-                  <h3 className="text-lg font-semibold mb-2">
-                    Message sent!
-                  </h3>
-                  <p className="text-muted-foreground text-sm">
-                    Thank you for reaching out.
-                  </p>
+          <div className="rounded-2xl border border-border/50 p-8 sm:p-10">
+            {submitted ? (
+              <div className="text-center py-8">
+                <div className="w-12 h-12 rounded-full bg-emerald-50 flex items-center justify-center mx-auto mb-4">
+                  <Check className="w-5 h-5 text-emerald-600" />
                 </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+                <h3 className="text-base font-semibold mb-1">Message sent!</h3>
+                <p className="text-muted-foreground text-sm">
+                  We will get back to you soon.
+                </p>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+                <div>
+                  <label className="text-xs font-medium text-muted-foreground mb-1.5 block">Name</label>
                   <Input
                     type="text"
-                    placeholder="Your Name"
+                    name="name"
+                    placeholder="Your name"
                     required
-                    className="bg-muted border-border focus-visible:ring-[#3b5bdb]"
+                    className="bg-transparent border-border/60 focus-visible:ring-black/10 rounded-xl h-11"
                   />
+                </div>
+                <div>
+                  <label className="text-xs font-medium text-muted-foreground mb-1.5 block">Email</label>
                   <Input
                     type="email"
-                    placeholder="Email"
+                    name="email"
+                    placeholder="you@example.com"
                     required
-                    className="bg-muted border-border focus-visible:ring-[#3b5bdb]"
+                    className="bg-transparent border-border/60 focus-visible:ring-black/10 rounded-xl h-11"
                   />
+                </div>
+                <div>
+                  <label className="text-xs font-medium text-muted-foreground mb-1.5 block">Message</label>
                   <Textarea
-                    placeholder="Message"
+                    name="message"
+                    placeholder="Tell us about your project..."
                     required
-                    className="bg-muted border-border focus-visible:ring-[#3b5bdb] min-h-[120px] resize-y"
+                    className="bg-transparent border-border/60 focus-visible:ring-black/10 rounded-xl min-h-[120px] resize-y"
                   />
-                  <Button
-                    type="submit"
-                    className="bg-[#3b5bdb] hover:bg-[#2f4ac0] text-white w-full rounded-lg"
-                  >
-                    <Send className="mr-2 w-4 h-4" /> Send Message
-                  </Button>
-                </form>
-              )}
-            </CardContent>
-          </Card>
+                </div>
+                {error && (
+                  <p className="text-sm text-red-500 text-center">{error}</p>
+                )}
+                <Button
+                  type="submit"
+                  disabled={loading}
+                  className="bg-black hover:bg-black/80 text-white w-full rounded-xl h-11 mt-2 transition-all hover:scale-[1.02] disabled:opacity-60"
+                >
+                  {loading ? (
+                    <Loader2 className="mr-2 w-4 h-4 animate-spin" />
+                  ) : (
+                    <Send className="mr-2 w-4 h-4" />
+                  )}
+                  {loading ? "Sending..." : "Send Message"}
+                </Button>
+              </form>
+            )}
+          </div>
         </div>
       </div>
     </section>

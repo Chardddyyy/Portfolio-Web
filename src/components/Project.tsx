@@ -1,7 +1,5 @@
 "use client";
 
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { useReveal } from "@/hooks/useReveal";
 
 const tags = ["Sub Stack", "React", "MySQL", "CSS", "JavaScript"];
@@ -12,56 +10,61 @@ export default function Project() {
     useReveal<HTMLDivElement>(0.12);
 
   return (
-    <section id="project" className="py-24 px-5" style={{ background: "#f4f6fb" }}>
+    <section id="project" className="py-32 px-5 bg-[#fafafa]">
       <div className="max-w-[900px] mx-auto">
         <div
           ref={titleRef}
-          className={`text-center transition-all duration-700 ${
-            titleVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          className={`text-center transition-all duration-1000 ${
+            titleVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
           }`}
         >
-          <h2 className="font-serif text-3xl font-bold text-foreground mb-12">
-            Our Project
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/5 text-xs font-medium text-black/40 mb-6 tracking-wide uppercase">
+            Project
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4 tracking-tight">
+            Featured work
           </h2>
+          <p className="text-muted-foreground max-w-[500px] mx-auto mb-16">
+            A glimpse into what we have built together as a team.
+          </p>
         </div>
         <div
           ref={ref}
-          className={`transition-all duration-700 delay-150 ${
-            visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          className={`transition-all duration-1000 delay-200 ${
+            visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
           }`}
         >
-          <Card className="max-w-[700px] mx-auto border-0 shadow-md">
-            <CardContent className="p-10">
-              <h3 className="font-serif text-2xl font-bold text-[#3b5bdb] mb-3.5">
-                NSTP Student Portal
-              </h3>
-              <p className="text-muted-foreground leading-7 mb-3 text-[0.95rem]">
-                An interactive web-based system designed for NSTP students,
-                faculty, and administrators. This platform allows students to
-                enroll, access important information about NSTP and the school,
-                and securely log in to view their personal records.
-              </p>
-              <p className="text-muted-foreground leading-7 mb-5 text-[0.95rem]">
-                The landing page provides an overview of the NSTP program and
-                school details. Once logged in, students can view their profile,
-                check their enrolled subjects, submit reports, monitor progress,
-                and manage routines all through the system. This helps improve
-                organization, communication, and workflow within the NSTP
-                program.
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {tags.map((tag) => (
-                  <Badge
-                    key={tag}
-                    variant="secondary"
-                    className="bg-[#c5d8ff] text-[#3b5bdb] hover:bg-[#c5d8ff] font-semibold text-xs px-3 py-1 rounded-full"
-                  >
-                    {tag}
-                  </Badge>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
+          <div className="max-w-[720px] mx-auto rounded-3xl border border-border/50 bg-white p-8 sm:p-12 hover:border-border transition-colors duration-300">
+            <div className="flex items-center gap-2 mb-6">
+              <div className="w-2 h-2 rounded-full bg-emerald-400" />
+              <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Live Project</span>
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-bold text-foreground mb-4 tracking-tight">
+              NSTP Student Portal
+            </h3>
+            <p className="text-muted-foreground leading-8 mb-4 text-[0.95rem]">
+              An interactive web-based system designed for NSTP students,
+              faculty, and administrators. This platform allows students to
+              enroll, access important information about NSTP and the school,
+              and securely log in to view their personal records.
+            </p>
+            <p className="text-muted-foreground leading-8 mb-8 text-[0.95rem]">
+              The landing page provides an overview of the NSTP program and
+              school details. Once logged in, students can view their profile,
+              check enrolled subjects, submit reports, monitor progress,
+              and manage routines — all through one unified system.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="inline-flex items-center px-3 py-1 rounded-full bg-black/[0.04] text-black/60 text-xs font-medium"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
