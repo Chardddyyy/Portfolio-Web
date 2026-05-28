@@ -27,17 +27,20 @@ export default function Contact() {
     };
 
     try {
-      const res = await fetch("https://formsubmit.co/ajax/richardbelen99@gmail.com", {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify({
+          access_key: "81f20be0-6ed3-49c0-8a85-6fe77f276359",
+          ...data,
+        }),
       });
 
       const json = await res.json();
-      if (json.success === "true" || json.success === true) {
+      if (json.success === true) {
         setSubmitted(true);
         form.reset();
         setTimeout(() => setSubmitted(false), 4000);
